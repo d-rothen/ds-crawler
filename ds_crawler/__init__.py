@@ -7,12 +7,14 @@ from .artifact_builder import (
     build_index_output,
     save_dataset_index,
 )
+from .capabilities import indexing_capability_report
 from .config import Config, DatasetConfig, load_dataset_config
 from .layout import (
     EULER_LAYOUT_ADDON,
     EULER_LAYOUT_VERSION,
     build_layout_addon,
     get_layout_addon,
+    register_layout_addon_validator,
     validate_layout_addon,
 )
 from .migration import (
@@ -94,6 +96,7 @@ __all__ = [
     "get_dataset_properties",
     "get_layout_addon",
     "index_dataset",
+    "indexing_capability_report",
     "index_dataset_from_files",
     "index_dataset_from_path",
     "list_dataset_splits",
@@ -103,6 +106,7 @@ __all__ = [
     "migrate_dataset_metadata",
     "migrate_dataset_zip",
     "migrate_dataset_zips_in_folder",
+    "register_layout_addon_validator",
     "save_dataset_index",
     "split_dataset",
     "split_datasets",

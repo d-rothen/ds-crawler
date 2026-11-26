@@ -14,6 +14,7 @@ from .config import (
     DatasetConfig,
     load_dataset_config,
 )
+from .contracts import DATASET_SPLIT_KIND, DATASET_SPLIT_VERSION
 from .zip_utils import (
     DATASET_HEAD_FILENAME,
     METADATA_DIR,
@@ -22,9 +23,6 @@ from .zip_utils import (
     read_metadata_json,
     write_metadata_json_batch,
 )
-
-DATASET_SPLIT_KIND = "dataset_split"
-DATASET_SPLIT_VERSION = "1.0"
 
 
 def build_index_artifact(output: dict[str, Any]) -> dict[str, Any]:

@@ -11,6 +11,7 @@ from typing import Any, Iterable
 from ._version import get_package_version
 from .artifacts import load_prebuilt_output, load_saved_output, save_output_artifacts
 from .config import Config, DatasetConfig, load_dataset_config
+from .contracts import DATASET_INDEX_KIND, DATASET_INDEX_VERSION
 from .handlers import get_handler
 from .schema import infer_dataset_file_types
 from .traversal import _collect_qualified_ids
@@ -28,8 +29,6 @@ logger = logging.getLogger(__name__)
 ANSI_DUPLICATE = "\033[31m"
 ANSI_RESET = "\033[0m"
 ID_MISS_WARN_RATIO = 0.2
-DATASET_INDEX_KIND = "dataset_index"
-DATASET_INDEX_VERSION = "1.0"
 
 
 

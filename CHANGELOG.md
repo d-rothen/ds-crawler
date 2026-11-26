@@ -1,6 +1,26 @@
 # Changelog
 
-## Unreleased
+## 2.20.0
+
+- **ds-crawler describes itself to the suite.** `indexing_capability_report()`
+  (`ds-crawler capabilities` on the command line) returns the versioned
+  `indexing_capability_report` 1.0: every document ds-crawler owns with the
+  version it writes (`ds_crawler_config` 2.0, `dataset_index` 1.0,
+  `dataset_split` 1.0, `metadata_scopes` 1.0) and its file, the `euler_layout`
+  addon 1.0, the `dataset_head` contract it uses, the addons this process
+  validates, and the file-discovery handlers. It is registered as `ds-crawler`
+  in the `euler.capabilities` entry-point group, which `euler-suite report`
+  (euler-dataset-contract 0.23) aggregates and euler-view reads per cluster
+  environment.
+- The owned contract kinds and versions are defined once, in
+  `ds_crawler.contracts`. `DATASET_INDEX_VERSION` used to be defined in three
+  modules.
+- The `euler_layout` addon rules are registered with euler-dataset-contract on
+  import (`register_layout_addon_validator()`), like the `euler_loading`
+  rules. They used to apply only inside `DatasetWriter`, so a head with an
+  invalid `euler_layout` from another producer was accepted everywhere else.
+
+## Earlier (2.12.0 – 2.19.0)
 
 - A prebuilt index keeps a hierarchy separator declared without a regex
   (`indexing: {"hierarchy": {"separator": ":"}}`) when it is loaded back.

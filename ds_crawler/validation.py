@@ -22,11 +22,9 @@ from .config import (
     CRAWLER_CONFIG_VERSION,
     DatasetConfig,
 )
+from .contracts import DATASET_INDEX_KIND, DATASET_INDEX_VERSION
 from .path_filters import PathFilters
 from .zip_utils import DATASET_HEAD_FILENAME, OUTPUT_FILENAME, read_metadata_json
-
-DATASET_INDEX_KIND = "dataset_index"
-DATASET_INDEX_VERSION = "1.0"
 
 
 def _require_mapping(value: Any, context: str) -> dict[str, Any]:

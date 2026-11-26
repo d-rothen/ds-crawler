@@ -16,6 +16,11 @@ from ._dataset_contract import (
 from ._dataset_contract import (
     normalize_meta_dict as _normalize_meta_dict,
 )
+from .contracts import (
+    CRAWLER_CONFIG_FILENAME,
+    CRAWLER_CONFIG_KIND,
+    CRAWLER_CONFIG_VERSION,
+)
 from .path_filters import PathFilters
 from .zip_utils import (
     DATASET_HEAD_FILENAME,
@@ -23,9 +28,7 @@ from .zip_utils import (
     validate_metadata_scope,
 )
 
-CONFIG_FILENAME = "ds-crawler.json"
-CRAWLER_CONFIG_KIND = "ds_crawler_config"
-CRAWLER_CONFIG_VERSION = "2.0"
+CONFIG_FILENAME = CRAWLER_CONFIG_FILENAME
 
 
 def _require_mapping(value: Any, context: str) -> dict[str, Any]:

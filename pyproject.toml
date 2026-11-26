@@ -1,6 +1,6 @@
 [project]
 name = "ds-crawler"
-version = "2.19.0"
+version = "2.20.0"
 description = "Regex-based dataset crawler, indexer, and artifact toolkit"
 readme = "README.md"
 license = "MIT"
@@ -46,6 +46,11 @@ dev = [
 [project.scripts]
 ds-crawler = "ds_crawler.cli:main"
 build-meta-schema = "meta.build_meta_schema:main"
+
+# What this installation can do, for `euler-suite report` and euler-view
+# (euler_dataset_contract.extensions): the entry-point name is the distribution.
+[project.entry-points."euler.capabilities"]
+ds-crawler = "ds_crawler.capabilities:indexing_capability_report"
 
 [build-system]
 requires = ["hatchling"]

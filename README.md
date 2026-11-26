@@ -167,6 +167,26 @@ The files in either artifact set are:
 See [the configuration reference](docs/configuration.md) for every supported
 field, artifact shape, path filter, and hierarchy pattern.
 
+### What an installation can do
+
+```bash
+ds-crawler capabilities
+```
+
+prints the `indexing_capability_report` (1.0): the version of every document
+this installation writes (`ds_crawler_config` 2.0, `dataset_index` 1.0,
+`dataset_split` 1.0, `metadata_scopes` 1.0), the `euler_layout` addon (1.0) it
+owns, the dataset-head contract it uses, the addons whose payloads it checks,
+and its file-discovery handlers. ds-crawler registers the same report in the
+suite's `euler.capabilities` entry-point group, so `euler-suite report` (and
+euler-view, per cluster environment) sees it next to the other Euler
+packages' reports.
+
+Importing ds-crawler registers the `euler_layout` rules with
+euler-dataset-contract, as it does the contract's own `euler_loading` rules, so
+every dataset head parsed in that process is checked against them, not only
+heads ds-crawler's writer builds.
+
 ## Common workflows
 
 ### Use the CLI
@@ -315,6 +335,7 @@ The main entry points are re-exported from `ds_crawler`:
 | Transform | `align_datasets`, `copy_dataset`, `extract_datasets`, `split_dataset`, `split_datasets` |
 | Write | `DatasetWriter`, `ZipDatasetWriter`, `save_dataset_index` |
 | Validate | `validate_crawler_config`, `validate_dataset`, `validate_output` |
+| Describe | `indexing_capability_report` |
 
 All core path-based workflows support directories and ZIP archives. Scope-aware
 operations accept `metadata_scope`; multi-source operations also expose

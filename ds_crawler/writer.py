@@ -60,6 +60,7 @@ from .artifacts import (
     save_output_artifacts,
 )
 from .config import CONFIG_FILENAME
+from .contracts import DATASET_INDEX_KIND, DATASET_INDEX_VERSION
 from .layout import EULER_LAYOUT_ADDON, validate_layout_addon
 from .schema import infer_dataset_file_types
 from .zip_utils import (
@@ -70,8 +71,6 @@ from .zip_utils import (
 )
 
 logger = logging.getLogger(__name__)
-DATASET_INDEX_KIND = "dataset_index"
-DATASET_INDEX_VERSION = "1.0"
 
 
 def _slugify(value: str) -> str:

@@ -11,13 +11,18 @@ from pathlib import Path
 from posixpath import normpath
 from typing import Any
 
-METADATA_DIR = ".ds_crawler"
+from .contracts import (
+    DATASET_INDEX_FILENAME,
+    METADATA_DIR,
+    METADATA_SCOPES_FILENAME,
+    METADATA_SCOPES_KIND,
+    METADATA_SCOPES_VERSION,
+)
+
 DATASET_HEAD_FILENAME = "dataset-head.json"
-INDEX_FILENAME = "index.json"
+INDEX_FILENAME = DATASET_INDEX_FILENAME
 OUTPUT_FILENAME = INDEX_FILENAME
-SCOPES_FILENAME = "scopes.json"
-METADATA_SCOPES_KIND = "metadata_scopes"
-METADATA_SCOPES_VERSION = "1.0"
+SCOPES_FILENAME = METADATA_SCOPES_FILENAME
 SPLIT_FILENAME_PREFIX = "split_"
 _SPLIT_NAME_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 _METADATA_SCOPE_PATTERN = _SPLIT_NAME_PATTERN

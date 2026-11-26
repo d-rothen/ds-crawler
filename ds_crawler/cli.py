@@ -359,9 +359,26 @@ def _run_copy_splits(argv: list[str]) -> int:
     return 0
 
 
+def _run_capabilities(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="ds-crawler capabilities",
+        description=(
+            "Print what this installation can do (indexing_capability_report): "
+            "the document versions it writes, its addons and handlers."
+        ),
+    )
+    parser.parse_args(argv)
+    from ds_crawler.capabilities import indexing_capability_report
+
+    print(json.dumps(indexing_capability_report(), indent=2))
+    return 0
+
+
 def main() -> int:
     """Main entry point."""
     argv = sys.argv[1:]
+    if argv and argv[0] == "capabilities":
+        return _run_capabilities(argv[1:])
     if argv and argv[0] == "migrate-metadata":
         return _run_migrate(argv[1:])
     if argv and argv[0] == "index":

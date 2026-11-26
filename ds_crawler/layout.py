@@ -3,6 +3,11 @@
 The ``euler_layout`` addon describes how files in a modality relate to the
 logical sample axis and optional variant/augmentation axis.  It is intentionally
 small and namespaced so dataset-head contracts remain backwards compatible.
+
+ds-crawler owns the addon's rules and registers them with euler-dataset-contract
+on import (:func:`register_layout_addon_validator`), the way the contract's own
+``euler_loading`` rules are registered: every dataset head parsed in a process
+that imported ds-crawler is checked, not only heads ds-crawler's writer builds.
 """
 
 from __future__ import annotations
@@ -10,8 +15,12 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Mapping
 
-EULER_LAYOUT_ADDON = "euler_layout"
-EULER_LAYOUT_VERSION = "1.0"
+from ._dataset_contract import (
+    get_registered_addon_validators,
+    register_addon_validator,
+)
+from .contracts import EULER_LAYOUT_ADDON, EULER_LAYOUT_VERSION
+
 AXIS_LOCATIONS = {"file_id", "hierarchy", "attributes"}
 
 
@@ -155,11 +164,31 @@ def get_layout_addon(value: Mapping[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def _validate_registered_layout_addon(value: Any, context: str) -> None:
+    validate_layout_addon(value, context=context)
+
+
+def register_layout_addon_validator() -> bool:
+    """Register the ``euler_layout`` rules with euler-dataset-contract.
+
+    Returns ``True`` when this call registered them. Idempotent, and never
+    replaces a validator another package registered for ``euler_layout``.
+    """
+    if EULER_LAYOUT_ADDON in get_registered_addon_validators():
+        return False
+    register_addon_validator(EULER_LAYOUT_ADDON, _validate_registered_layout_addon)
+    return True
+
+
+register_layout_addon_validator()
+
+
 __all__ = [
     "AXIS_LOCATIONS",
     "EULER_LAYOUT_ADDON",
     "EULER_LAYOUT_VERSION",
     "build_layout_addon",
     "get_layout_addon",
+    "register_layout_addon_validator",
     "validate_layout_addon",
 ]
